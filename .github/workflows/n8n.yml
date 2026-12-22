@@ -10,12 +10,16 @@ on:
 jobs:
   load:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        n8n: ['1', 'latest']
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: 'npm'
 
       - run: npm ci
@@ -25,7 +29,7 @@ jobs:
       - name: Install n8n and the packed node
         run: |
           npm pack --ignore-scripts
-          npm install --global n8n
+          npm install --global n8n@${{ matrix.n8n }}
           mkdir -p ~/.n8n/nodes && cd ~/.n8n/nodes && npm init -y > /dev/null
           npm install --no-fund --no-audit "$GITHUB_WORKSPACE"/vehicleimagery-n8n-nodes-vehicleimagery-*.tgz
 
