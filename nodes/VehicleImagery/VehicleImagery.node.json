@@ -1,0 +1,29 @@
+{
+	"node": "@vehicleimagery/n8n-nodes-vehicleimagery.vehicleImagery",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Data & Storage"],
+	"alias": [
+		"car",
+		"vehicle",
+		"image",
+		"photo",
+		"VIN",
+		"licence plate",
+		"license plate",
+		"automotive",
+		"dealer"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://vehicleimagery.com/documentation/authentication"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/vehicleimagery/n8n-nodes-vehicleimagery?tab=readme-ov-file"
+			}
+		]
+	}
+}

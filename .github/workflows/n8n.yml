@@ -1,0 +1,36 @@
+# Installs the packed node in a real n8n and checks that n8n loads it.
+name: n8n
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Install n8n and the packed node
+        run: |
+          npm pack --ignore-scripts
+          npm install --global n8n
+          mkdir -p ~/.n8n/nodes && cd ~/.n8n/nodes && npm init -y > /dev/null
+          npm install --no-fund --no-audit "$GITHUB_WORKSPACE"/vehicleimagery-n8n-nodes-vehicleimagery-*.tgz
+
+      - name: Load the node in n8n
+        run: |
+          n8n --version
+          n8n export:nodes --output nodes.json
+          node test/n8n-load.js nodes.json
