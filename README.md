@@ -70,6 +70,7 @@ The field `image_url` is a signed URL that you can embed directly in a page. It 
 
 ## Compatibility
 
+Every change is tested automatically with n8n 1 and with the latest version of n8n.
 
 ## Resources
 
