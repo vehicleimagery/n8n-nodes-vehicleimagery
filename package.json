@@ -1,6 +1,6 @@
 {
 	"name": "@vehicleimagery/n8n-nodes-vehicleimagery",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community node for the Vehicle Imagery car image API: get studio-quality car images by brand, model, year, VIN or licence plate",
 	"license": "MIT",
 	"homepage": "https://vehicleimagery.com/",
