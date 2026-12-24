@@ -52,7 +52,7 @@ Every image operation accepts these options: paint, format (PNG, WebP, JPEG, AVI
 
 If a vehicle or your plan does not support an option, the closest valid value is used. The field `errornotes` then tells you what was changed, so a workflow never breaks because of an option.
 
-The field `image_url` is a signed URL that you can embed directly in a page. It stays valid for about 7 days. Turn on **Download Image** to pass the image on as a file instead, for example to Google Drive, Shopify or an e-mail.
+The field `image_url` is a signed URL that you can embed directly in a page. It stays valid for about 7 days. Turn on **Download Image** to pass the image on as a file instead, for example to an e-mail or a quote. The [image licence](https://vehicleimagery.com/license) allows you to cache an image for up to seven days.
 
 ## Example workflows
 
